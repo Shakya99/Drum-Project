@@ -1,0 +1,119 @@
+
+body {
+  text-align: center;
+  margin: 0;
+  background: radial-gradient(circle at top, #1a1a2e, #0f0f1c 60%);
+  font-family: "Arvo", cursive;
+  overflow-x: hidden;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  top: -100px;
+  left: -100px;
+  background: rgba(255, 0, 120, 0.2);
+  filter: blur(150px);
+  animation: glowFloat 8s infinite alternate ease-in-out;
+}
+
+@keyframes glowFloat {
+  from { transform: translate(0,0); }
+  to   { transform: translate(150px, 80px); }
+}
+
+
+h1 {
+  font-size: 4rem;
+  color: #ffffff;
+  font-weight: 900;
+  margin-top: 40px;
+  letter-spacing: 3px;
+
+  animation: titlePop 1.6s ease-out;
+}
+
+@keyframes titlePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.set {
+  padding: 40px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 40px rgba(255, 0, 120, 0.2);
+
+  
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+
+.drum {
+  height: 140px;
+  width: 140px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+
+  background-size: cover;
+  background-position: center;
+  text-transform: uppercase;
+  font-size: 2.7rem;
+  font-weight: 900;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #fff;
+  text-shadow: 0 0 10px #ff4f9a;
+
+  transition: 0.25s ease-out;
+  box-shadow: 0 0 18px rgba(255, 0, 120, 0.35);
+}
+
+
+.drum:hover {
+  transform: translateY(-8px) scale(1.07);
+  box-shadow: 0 0 25px rgba(255, 0, 120, 0.6);
+}
+
+
+.pressed {
+  transform: scale(0.9);
+  filter: brightness(0.8);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+}
+
+
+.w { background-image: url("images/tom1.png"); }
+.a { background-image: url("images/tom2.png"); }
+.s { background-image: url("images/tom3.png"); }
+.d { background-image: url("images/tom4.png"); }
+.j { background-image: url("images/snare.png"); }
+.k { background-image: url("images/crash.png"); }
+.l { background-image: url("images/kick.png"); }
+.o { background-image: url("images/Yellow_Glasses_Guy.jpg"); }
+
+
+footer {
+  color: #bbb;
+  margin: 50px 0;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
